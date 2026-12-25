@@ -57,10 +57,17 @@ class SchemaConstraintsTest {
     }
 
     @Test
-    void rejectsTwoOpeningPeriodsOnTheSameDay() {
+    void allowsLunchAndDinnerOnTheSameDay() {
         insertOpeningHours("12:00", "14:30");
 
-        assertThatThrownBy(() -> insertOpeningHours("18:00", "22:00"))
+        assertThatCode(() -> insertOpeningHours("18:00", "22:00")).doesNotThrowAnyException();
+    }
+
+    @Test
+    void rejectsTwoPeriodsWithTheSameStartOnTheSameDay() {
+        insertOpeningHours("12:00", "14:30");
+
+        assertThatThrownBy(() -> insertOpeningHours("12:00", "15:00"))
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
 

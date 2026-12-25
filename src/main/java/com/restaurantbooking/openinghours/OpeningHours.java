@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-/** Opening period of one day of the week. A closed day has no row. */
+/** One opening period of a day of the week. A day can have several; a closed day has none. */
 @Entity
 public class OpeningHours {
 
@@ -19,7 +19,7 @@ public class OpeningHours {
     private Long id;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, unique = true, length = 9)
+    @Column(nullable = false, length = 9)
     private DayOfWeek dayOfWeek;
 
     @Column(nullable = false)
