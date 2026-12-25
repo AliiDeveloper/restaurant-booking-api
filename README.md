@@ -1,6 +1,6 @@
 # Restaurant Booking API
 
-Table booking API for a single restaurant, built with Java 21, Spring Boot and PostgreSQL.
+Table booking API for a single restaurant, built with Java 21, Spring Boot 4 and PostgreSQL.
 
 > Work in progress: the database schema and entities are ready. The booking rules and endpoints come next.
 
