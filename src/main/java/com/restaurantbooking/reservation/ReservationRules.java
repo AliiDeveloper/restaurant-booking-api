@@ -1,0 +1,16 @@
+package com.restaurantbooking.reservation;
+
+import java.time.LocalDateTime;
+
+/** Booking rules that do not need the database. */
+final class ReservationRules {
+
+    private ReservationRules() {
+    }
+
+    /** The end is exclusive, so back-to-back reservations do not overlap. */
+    static boolean overlaps(LocalDateTime startA, LocalDateTime endA,
+                            LocalDateTime startB, LocalDateTime endB) {
+        return startB.isBefore(endA) && startA.isBefore(endB);
+    }
+}
