@@ -13,4 +13,8 @@ final class ReservationRules {
                             LocalDateTime startB, LocalDateTime endB) {
         return startB.isBefore(endA) && startA.isBefore(endB);
     }
+
+    static boolean isValidPartySize(int partySize, int largestCapacity) {
+        return largestCapacity >= partySize && partySize > 0;
+    }
 }

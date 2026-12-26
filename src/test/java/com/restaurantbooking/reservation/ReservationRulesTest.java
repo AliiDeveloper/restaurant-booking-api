@@ -34,4 +34,24 @@ class ReservationRulesTest {
 
         assertThat(ReservationRules.overlaps(START_A, END_A, startB, endB)).isFalse();
     }
+
+    @Test
+    void acceptsPartyThatFillsTheLargestTable() {
+        assertThat(ReservationRules.isValidPartySize(6, 6)).isTrue();
+    }
+
+    @Test
+    void rejectsPartyLargerThanLargestTable() {
+        assertThat(ReservationRules.isValidPartySize(7, 6)).isFalse();
+    }
+
+    @Test
+    void rejectsPartyWithNoPeople() {
+        assertThat(ReservationRules.isValidPartySize(0, 6)).isFalse();
+    }
+
+    @Test
+    void acceptsPartyWithOnePerson() {
+        assertThat(ReservationRules.isValidPartySize(1, 6)).isTrue();
+    }
 }
