@@ -21,4 +21,8 @@ final class ReservationRules {
     static boolean isWithinBookingWindow(LocalDateTime start, LocalDateTime now){
         return !start.isBefore(now) && !start.toLocalDate().isAfter(now.toLocalDate().plusDays(60));
     }
+
+    static boolean fitsInOpenPeriod(LocalDateTime start, LocalDateTime end, LocalDateTime opensAt, LocalDateTime closesAt){
+        return !start.isBefore(opensAt) && !end.isAfter(closesAt);
+    }
 }
