@@ -10,6 +10,7 @@ class ReservationRulesTest {
     // Reservation A: 19:00 to 20:30
     private static final LocalDateTime START_A = LocalDateTime.of(2027, 1, 15, 19, 0);
     private static final LocalDateTime END_A = LocalDateTime.of(2027, 1, 15, 20, 30);
+    private static final LocalDateTime NOW= LocalDateTime.of(2026   , 12, 26, 13, 0);
 
     @Test
     void overlapsWhenOneStartsDuringTheOther() {
@@ -46,12 +47,37 @@ class ReservationRulesTest {
     }
 
     @Test
-    void rejectsPartyWithNoPeople() {
+    void rejectPartyWithNoPeople() {
         assertThat(ReservationRules.isValidPartySize(0, 6)).isFalse();
     }
 
     @Test
-    void acceptsPartyWithOnePerson() {
+    void acceptPartyWithOnePerson() {
         assertThat(ReservationRules.isValidPartySize(1, 6)).isTrue();
     }
+
+    @Test
+    void acceptAnyTimeOnTheLastAllowedDay(){
+        LocalDateTime start = LocalDateTime.of(2027, 2, 24, 21, 0);
+        assertThat(ReservationRules.isWithinBookingWindow(start, NOW)).isTrue();
+    }
+
+    @Test
+    void rejectReservationInThePast(){
+        LocalDateTime start = LocalDateTime.of(2026, 12, 26, 12, 0);
+        assertThat(ReservationRules.isWithinBookingWindow(start, NOW)).isFalse();
+    }
+
+    @Test
+    void acceptReservationLaterToday(){
+        LocalDateTime start = LocalDateTime.of(2026   , 12, 26, 14, 0);
+        assertThat(ReservationRules.isWithinBookingWindow(start, NOW)).isTrue();
+    }
+
+    @Test
+    void rejectReservationAfterTheLastAllowedDay	(){
+        LocalDateTime start = LocalDateTime.of(2027, 2, 25, 21, 0);
+        assertThat(ReservationRules.isWithinBookingWindow(start, NOW)).isFalse();
+    }
+
 }

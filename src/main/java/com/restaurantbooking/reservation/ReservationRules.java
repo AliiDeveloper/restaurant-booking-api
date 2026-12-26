@@ -17,4 +17,8 @@ final class ReservationRules {
     static boolean isValidPartySize(int partySize, int largestCapacity) {
         return largestCapacity >= partySize && partySize > 0;
     }
+
+    static boolean isWithinBookingWindow(LocalDateTime start, LocalDateTime now){
+        return !start.isBefore(now) && !start.toLocalDate().isAfter(now.toLocalDate().plusDays(60));
+    }
 }
