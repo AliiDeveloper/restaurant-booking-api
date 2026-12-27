@@ -3,6 +3,7 @@ package com.restaurantbooking.reservation;
 import com.restaurantbooking.table.DiningTable;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,5 +40,18 @@ final class TableAssignment {
         }
         return true;
     }
+
+
+    static Optional<DiningTable> findTable(List<DiningTable> tables, List<Reservation> reservations,
+        int partySize, LocalDateTime start) {
+    LocalDateTime end = start.plusMinutes(Reservation.DEFAULT_DURATION_MINUTES);
+    List<DiningTable> freeTables = new ArrayList<>();
+    for (DiningTable table : tables) {
+        if (isFree(table, reservations, start, end)) {          
+            freeTables.add(table);
+        }
+    }
+return chooseTable(freeTables, partySize);
+}
 
 }

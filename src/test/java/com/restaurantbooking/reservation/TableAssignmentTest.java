@@ -77,10 +77,17 @@ class TableAssignmentTest {
         Reservation reservation = reservationAt19(tableFor2);
         reservation.cancel();
 
-        List<Reservation> reservations= List.of(reservation);
+        List<Reservation> reservations = List.of(reservation);
 
         assertThat(TableAssignment.isFree(tableFor2, reservations, START, END)).isTrue();
     }
 
+    @Test
+    void findsTheNextTableWhenTheBestOneIsTaken() {
+        List<DiningTable> tables = List.of(tableFor2, tableFor6, tableFor8);
+        List<Reservation> reservations = List.of(reservationAt19(tableFor6));
+
+        assertThat(TableAssignment.findTable(tables, reservations, 3, START)).contains(tableFor8);
+    }
 
 }
