@@ -13,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -120,5 +121,17 @@ public class Reservation {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public LocalDateTime startsAt() {
+        return date.atTime(startTime);
+    }
+
+    public LocalDateTime endsAt() {
+        return startsAt().plusMinutes(durationMinutes);
+    }
+
+    public void cancel(){
+        this.status=ReservationStatus.CANCELLED;
     }
 }

@@ -111,6 +111,7 @@ class ReservationRulesTest {
         assertThat(ReservationRules.fitsInOpenPeriod(start, end, OPENS_AT, CLOSES_AT)).isFalse();
     }
 
+    
 
 
 
