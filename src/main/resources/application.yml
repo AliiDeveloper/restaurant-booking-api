@@ -12,3 +12,7 @@ spring:
       ddl-auto: validate
     # Do not keep a database session open while the HTTP response is written.
     open-in-view: false
+
+restaurant:
+  # "Now" is the time in the restaurant, whatever the time zone of the server.
+  time-zone: Europe/Luxembourg
