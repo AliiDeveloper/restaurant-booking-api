@@ -3,44 +3,30 @@ package com.restaurantbooking.reservation;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.restaurantbooking.FixedClockConfiguration;
 import com.restaurantbooking.TestcontainersConfiguration;
 import com.restaurantbooking.openinghours.OpeningHours;
 import com.restaurantbooking.openinghours.OpeningHoursRepository;
 import com.restaurantbooking.table.DiningTable;
 import com.restaurantbooking.table.DiningTableRepository;
-import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 
-/** Runs the service against a real database. The clock always says 28 December 2026, 13:00. */
+/** Runs the service against a real database. */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({TestcontainersConfiguration.class, ReservationService.class})
+@Import({TestcontainersConfiguration.class, FixedClockConfiguration.class, ReservationService.class})
 class ReservationServiceTest {
 
     private static final LocalDate FRIDAY = LocalDate.of(2027, 1, 15);
     private static final LocalTime EIGHT_PM = LocalTime.of(20, 0);
-
-    @TestConfiguration
-    static class FixedClock {
-
-        @Bean
-        Clock clock() {
-            ZoneId zone = ZoneId.of("Europe/Luxembourg");
-            return Clock.fixed(ZonedDateTime.of(2026, 12, 28, 13, 0, 0, 0, zone).toInstant(), zone);
-        }
-    }
 
     @Autowired
     private ReservationService service;

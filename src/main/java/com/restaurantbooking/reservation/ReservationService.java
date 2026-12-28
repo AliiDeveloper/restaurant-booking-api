@@ -59,17 +59,22 @@ public class ReservationService {
         if (!ReservationRules.isValidPartySize(request.partySize(), largestCapacity(tables))) {
             throw new BookingRuleException("We have no table large enough for this party");
         }
-        if (!ReservationRules.isWithinBookingWindow(start, now)) { // 1
+        if (!ReservationRules.isWithinBookingWindow(start, now)) {
             throw new BookingRuleException("Reservations must be in the future and at most 60 days ahead");
         }
         if (!fitsInAnyPeriod(start)) {
             throw new BookingRuleException("The reservation does not fit in our opening hours");
         }
-        DiningTable table = TableAssignment.findTable(tables, reservations, request.partySize(), start) // 2
+        DiningTable table = TableAssignment.findTable(tables, reservations, request.partySize(), start)
                 .orElseThrow(() -> new BookingRuleException("All suitable tables are taken at that time"));
 
         return reservationRepository.save(new Reservation(request.customerName(), request.customerEmail(),
                 request.customerPhone(), request.partySize(), request.date(), request.startTime(), table));
+    }
+
+    @Transactional(readOnly = true)
+    public Reservation findById(Long id) {
+        return reservationRepository.findById(id).orElseThrow(() -> new ReservationNotFoundException(id));
     }
 
     private boolean fitsInAnyPeriod(LocalDateTime start) {
