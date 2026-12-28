@@ -1,0 +1,36 @@
+<h1>Book a table</h1>
+
+<form #form="ngForm" (ngSubmit)="search()">
+  <label>
+    Date
+    <input type="date" name="date" [(ngModel)]="date" [min]="today" required />
+  </label>
+  <label>
+    People
+    <input type="number" name="partySize" [(ngModel)]="partySize" min="1" required />
+  </label>
+  <button type="submit" [disabled]="form.invalid || loading()">Find a time</button>
+</form>
+
+<div aria-live="polite">
+  @if (loading()) {
+    <p>Searching…</p>
+  }
+
+  @if (failed()) {
+    <p class="error">We could not load the free times. Please try again.</p>
+  }
+
+  @if (availability(); as result) {
+    <h2>{{ result.date | date: 'fullDate' }}</h2>
+    <ul>
+      @for (time of result.startTimes; track time) {
+        <li>{{ time | slice: 0 : 5 }}</li>
+      } @empty {
+        <li class="none">
+          No free tables for {{ result.partySize }} on this day. Try another date.
+        </li>
+      }
+    </ul>
+  }
+</div>

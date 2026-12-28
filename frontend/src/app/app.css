@@ -1,0 +1,12 @@
+header {
+  padding: 1rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
