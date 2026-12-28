@@ -42,4 +42,9 @@ export class BookingApi {
   findReservation(id: string): Observable<Reservation> {
     return this.http.get<Reservation>(`/api/reservations/${id}`);
   }
+
+  /** For staff: all reservations of a day, cancelled ones included. */
+  findReservationsOfDay(date: string): Observable<Reservation[]> {
+    return this.http.get<Reservation[]>('/api/admin/reservations', { params: { date } });
+  }
 }

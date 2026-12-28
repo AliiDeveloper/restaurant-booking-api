@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Availability, BookingApi } from '../booking-api';
+import { todayInRestaurant } from '../today';
 
 /** Asks for a date and a party size, and shows the free start times. */
 @Component({
@@ -14,10 +15,7 @@ import { Availability, BookingApi } from '../booking-api';
 export class Search {
   private readonly api = inject(BookingApi);
 
-  /** Today in the restaurant. The en-CA format is the one that date inputs use: 2027-01-15. */
-  protected readonly today = new Date().toLocaleDateString('en-CA', {
-    timeZone: 'Europe/Luxembourg',
-  });
+  protected readonly today = todayInRestaurant();
 
   protected date = this.today;
   protected partySize = 2;

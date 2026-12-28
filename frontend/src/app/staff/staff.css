@@ -1,0 +1,30 @@
+label {
+  max-width: 14rem;
+}
+
+.scroll {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cancelled {
+  color: #66736c;
+}
+
+.cancelled td:first-child {
+  text-decoration: line-through;
+}

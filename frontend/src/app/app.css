@@ -1,8 +1,18 @@
 header {
+  display: flex;
+  justify-content: space-between;
   padding: 1rem 1.5rem;
   background: var(--accent);
   color: white;
   font-weight: 600;
+}
+
+header a {
+  color: white;
+}
+
+.name {
+  text-decoration: none;
 }
 
 main {

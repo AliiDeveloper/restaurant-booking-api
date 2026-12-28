@@ -1,0 +1,50 @@
+<h1>Reservations of the day</h1>
+
+<label>
+  Date
+  <input type="date" name="date" [(ngModel)]="date" (ngModelChange)="load()" />
+</label>
+
+<div aria-live="polite">
+  @if (failed()) {
+    <p class="error">We could not load the reservations. Please try again.</p>
+  }
+
+  @if (reservations(); as list) {
+    @if (list.length === 0) {
+      <p>No reservations on this day.</p>
+    } @else {
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Table</th>
+              <th>People</th>
+              <th>Customer</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (reservation of list; track reservation.id) {
+              <tr [class.cancelled]="reservation.status === 'CANCELLED'">
+                <td>
+                  {{ reservation.startTime | slice: 0 : 5 }}–{{
+                    reservation.endTime | slice: 0 : 5
+                  }}
+                </td>
+                <td>{{ reservation.tableNumber }}</td>
+                <td>{{ reservation.partySize }}</td>
+                <td>
+                  {{ reservation.customerName }}<br />
+                  <small>{{ reservation.customerPhone || reservation.customerEmail }}</small>
+                </td>
+                <td>{{ reservation.status === 'CONFIRMED' ? 'Confirmed' : 'Cancelled' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</div>
