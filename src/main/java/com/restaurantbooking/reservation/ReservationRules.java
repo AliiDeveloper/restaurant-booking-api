@@ -27,5 +27,9 @@ final class ReservationRules {
         return !start.isBefore(opensAt) && !end.isAfter(closesAt);
     }
 
+    /** Customers can cancel until two hours before the start. */
+    static boolean canBeCancelled(LocalDateTime start, LocalDateTime now) {
+        LocalDateTime deadline = start.minusHours(2);
+        return !now.isAfter(deadline);
+    }
 }
-

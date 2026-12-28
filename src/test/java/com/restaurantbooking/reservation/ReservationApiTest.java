@@ -3,6 +3,7 @@ package com.restaurantbooking.reservation;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -101,6 +102,50 @@ class ReservationApiTest {
     }
 
     @Test
+    void cancellingFreesTheTable() throws Exception {
+        String location = book("Ana", "ana@example.com", 3, "12:30").andReturn().getResponse().getHeader("Location");
+        book("Luis", "luis@example.com", 3, "12:30").andExpect(status().isConflict());
+
+        mvc.perform(patch(location + "/cancel"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("CANCELLED"));
+
+        book("Luis", "luis@example.com", 3, "12:30").andExpect(status().isCreated());
+    }
+
+    /** It is 13:00, so a reservation at 14:00 is too close. */
+    @Test
+    void rejectsACancellationThatIsTooLate() throws Exception {
+        openingHours.save(new OpeningHours(DayOfWeek.MONDAY, LocalTime.of(12, 0), LocalTime.of(16, 0)));
+        String location = book("Ana", "ana@example.com", 3, "2026-12-28", "14:00")
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getHeader("Location");
+
+        mvc.perform(patch(location + "/cancel"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail")
+                        .value("Reservations can only be cancelled until 2 hours before the start"));
+        mvc.perform(get(location)).andExpect(jsonPath("$.status").value("CONFIRMED"));
+    }
+
+    @Test
+    void cannotCancelAnUnknownReservation() throws Exception {
+        mvc.perform(patch("/api/reservations/999999/cancel")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void showsStaffTheReservationsOfADay() throws Exception {
+        book("Ana", "ana@example.com", 3, "12:30").andExpect(status().isCreated());
+
+        mvc.perform(get("/api/admin/reservations").param("date", "2027-01-15"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].customerName", contains("Ana")));
+        mvc.perform(get("/api/admin/reservations").param("date", "2027-01-16"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+    }
+
+    @Test
     void publishesTheApiDocumentation() throws Exception {
         mvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
@@ -108,9 +153,14 @@ class ReservationApiTest {
     }
 
     private ResultActions book(String name, String email, int partySize, String startTime) throws Exception {
+        return book(name, email, partySize, "2027-01-15", startTime);
+    }
+
+    private ResultActions book(String name, String email, int partySize, String date, String startTime)
+            throws Exception {
         return mvc.perform(post("/api/reservations").contentType(MediaType.APPLICATION_JSON).content("""
                 {"customerName": "%s", "customerEmail": "%s", "partySize": %d,
-                 "date": "2027-01-15", "startTime": "%s"}
-                """.formatted(name, email, partySize, startTime)));
+                 "date": "%s", "startTime": "%s"}
+                """.formatted(name, email, partySize, date, startTime)));
     }
 }

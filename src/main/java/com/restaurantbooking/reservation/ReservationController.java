@@ -9,6 +9,7 @@ import java.time.LocalTime;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -45,5 +46,10 @@ public class ReservationController {
     @GetMapping("/reservations/{id}")
     public ReservationResponse findById(@PathVariable Long id) {
         return ReservationResponse.from(service.findById(id));
+    }
+
+    @PatchMapping("/reservations/{id}/cancel")
+    public ReservationResponse cancel(@PathVariable Long id) {
+        return ReservationResponse.from(service.cancel(id));
     }
 }

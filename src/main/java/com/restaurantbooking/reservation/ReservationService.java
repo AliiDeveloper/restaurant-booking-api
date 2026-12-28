@@ -77,6 +77,23 @@ public class ReservationService {
         return reservationRepository.findById(id).orElseThrow(() -> new ReservationNotFoundException(id));
     }
 
+    /** All reservations of a day, cancelled ones included. */
+    @Transactional(readOnly = true)
+    public List<Reservation> findByDate(LocalDate date) {
+        return reservationRepository.findByDateOrderByStartTime(date);
+    }
+
+    /** Cancels a reservation, which frees its table. */
+    @Transactional
+    public Reservation cancel(Long id) {
+        Reservation reservation = findById(id);
+        if (!ReservationRules.canBeCancelled(reservation.startsAt(), LocalDateTime.now(clock))) {
+            throw new BookingRuleException("Reservations can only be cancelled until 2 hours before the start");
+        }
+        reservation.cancel();
+        return reservation;
+    }
+
     private boolean fitsInAnyPeriod(LocalDateTime start) {
         LocalDate date = start.toLocalDate();
         LocalDateTime end = start.plusMinutes(Reservation.DEFAULT_DURATION_MINUTES);

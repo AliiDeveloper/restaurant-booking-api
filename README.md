@@ -2,7 +2,7 @@
 
 Table booking API for a single restaurant, built with Java 21, Spring Boot 4 and PostgreSQL.
 
-> Work in progress: customers can search free times and book a table. Cancellation, admin endpoints and the web client come next.
+> Work in progress: the API is complete. The web client comes next.
 
 ## Run it locally
 
@@ -16,6 +16,21 @@ docker compose up -d --wait   # PostgreSQL on localhost:5432
 The `demo` profile adds sample tables and opening hours to an empty database. Leave it out to start with no data.
 
 Swagger UI: http://localhost:8080/swagger-ui.html
+
+## Endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/availability?date=&partySize=` | Free start times |
+| POST | `/api/reservations` | Book a table (assigned automatically) |
+| GET | `/api/reservations/{id}` | Read a reservation |
+| PATCH | `/api/reservations/{id}/cancel` | Cancel, until 2 hours before the start |
+| GET | `/api/admin/reservations?date=` | Reservations of a day |
+| GET, POST | `/api/admin/tables` | List and add tables |
+| PUT | `/api/admin/tables/{id}` | Change or deactivate a table |
+| GET, PUT | `/api/admin/opening-hours` | Read or replace the opening hours of the week |
+
+There is no authentication yet, not even for the admin endpoints.
 
 ## Run the tests
 

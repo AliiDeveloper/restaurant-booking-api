@@ -49,7 +49,12 @@ public class DiningTable {
     }
 
     public void deactivate() {
-    this.active = false;
+        this.active = false;
     }
 
+    public void update(int number, int capacity, boolean active) {
+        this.number = number;
+        this.capacity = capacity;
+        this.active = active;
+    }
 }

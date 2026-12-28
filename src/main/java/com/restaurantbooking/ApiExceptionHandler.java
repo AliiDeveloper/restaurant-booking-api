@@ -1,7 +1,9 @@
 package com.restaurantbooking;
 
+import com.restaurantbooking.openinghours.InvalidOpeningHoursException;
 import com.restaurantbooking.reservation.BookingRuleException;
 import com.restaurantbooking.reservation.ReservationNotFoundException;
+import com.restaurantbooking.table.TableNotFoundException;
 import java.util.List;
 import org.springframework.dao.CannotAcquireLockException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -26,18 +28,26 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler
-    ProblemDetail handleNotFound(ReservationNotFoundException exception) {
+    ProblemDetail handleInvalidOpeningHours(InvalidOpeningHoursException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
+    @ExceptionHandler({ReservationNotFoundException.class, TableNotFoundException.class})
+    ProblemDetail handleNotFound(RuntimeException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
-    /** Two customers asked for the same table at once, and the database rejected the second one. */
+    /** The database rejected a change. The name of the broken constraint tells us why. */
     @ExceptionHandler
-    ProblemDetail handleDoubleBooking(DataIntegrityViolationException exception) {
-        String message = exception.getMostSpecificCause().getMessage();
-        if (message == null || !message.contains("reservation_no_overlap")) {
-            throw exception;
+    ProblemDetail handleBrokenConstraint(DataIntegrityViolationException exception) {
+        String message = String.valueOf(exception.getMostSpecificCause().getMessage());
+        if (message.contains("reservation_no_overlap")) { // Two customers asked for the same table at once
+            return tableJustTaken();
         }
-        return tableJustTaken();
+        if (message.contains("dining_table_table_number_key")) {
+            return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Another table already has that number");
+        }
+        throw exception;
     }
 
     /** Simultaneous bookings can also block each other. PostgreSQL then cancels one of them (a deadlock). */
