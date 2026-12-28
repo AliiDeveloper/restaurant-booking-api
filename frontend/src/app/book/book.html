@@ -1,0 +1,53 @@
+@let day = date();
+@let people = partySize();
+@let time = startTime();
+
+@if (day && people && time) {
+  <h1>Your details</h1>
+  <p>{{ day | date: 'fullDate' }} at {{ time | slice: 0 : 5 }}, party of {{ people }}</p>
+
+  <form #form="ngForm" (ngSubmit)="book(day, people, time)">
+    <label>
+      Name
+      <input
+        name="customerName"
+        [(ngModel)]="customerName"
+        autocomplete="name"
+        maxlength="100"
+        required
+      />
+    </label>
+    <label>
+      Email
+      <input
+        type="email"
+        name="customerEmail"
+        [(ngModel)]="customerEmail"
+        autocomplete="email"
+        maxlength="254"
+        required
+        email
+      />
+    </label>
+    <label>
+      Phone (optional)
+      <input
+        type="tel"
+        name="customerPhone"
+        [(ngModel)]="customerPhone"
+        autocomplete="tel"
+        maxlength="30"
+      />
+    </label>
+
+    @if (errorMessage()) {
+      <p class="error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid || sending()">Book table</button>
+  </form>
+} @else {
+  <h1>Choose a time first</h1>
+}
+
+<p><a routerLink="/">Choose another time</a></p>

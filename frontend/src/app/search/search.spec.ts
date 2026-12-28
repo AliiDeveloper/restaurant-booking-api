@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Search } from './search';
 
 describe('Search', () => {
@@ -10,7 +11,7 @@ describe('Search', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     backend = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Search);
@@ -44,6 +45,9 @@ describe('Search', () => {
 
     const times = Array.from(page.querySelectorAll('li'), (item) => item.textContent?.trim());
     expect(times).toEqual(['12:00', '20:30']);
+    expect(page.querySelector('li a')?.getAttribute('href')).toBe(
+      '/book?date=2027-01-15&partySize=3&startTime=12:00:00',
+    );
   });
 
   it('says when there are no free tables', async () => {

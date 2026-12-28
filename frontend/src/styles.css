@@ -12,6 +12,16 @@ body {
   margin: 0;
 }
 
+a {
+  color: var(--accent);
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
 input,
 button {
   box-sizing: border-box;

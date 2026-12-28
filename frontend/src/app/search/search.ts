@@ -1,12 +1,13 @@
 import { DatePipe, SlicePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { Availability, BookingApi } from '../booking-api';
 
 /** Asks for a date and a party size, and shows the free start times. */
 @Component({
   selector: 'app-search',
-  imports: [DatePipe, FormsModule, SlicePipe],
+  imports: [DatePipe, FormsModule, RouterLink, SlicePipe],
   templateUrl: './search.html',
   styleUrl: './search.css',
 })

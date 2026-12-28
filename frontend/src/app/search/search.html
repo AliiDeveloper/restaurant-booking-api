@@ -25,7 +25,13 @@
     <h2>{{ result.date | date: 'fullDate' }}</h2>
     <ul>
       @for (time of result.startTimes; track time) {
-        <li>{{ time | slice: 0 : 5 }}</li>
+        <li>
+          <a
+            routerLink="/book"
+            [queryParams]="{ date: result.date, partySize: result.partySize, startTime: time }"
+            >{{ time | slice: 0 : 5 }}</a
+          >
+        </li>
       } @empty {
         <li class="none">
           No free tables for {{ result.partySize }} on this day. Try another date.

@@ -6,10 +6,7 @@ form {
 }
 
 label {
-  display: grid;
   flex: 1 1 9rem;
-  gap: 0.25rem;
-  font-weight: 600;
 }
 
 ul {
@@ -20,9 +17,16 @@ ul {
   list-style: none;
 }
 
-li:not(.none) {
+li a {
+  display: block;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
   background: var(--accent-soft);
   font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+li a:hover {
+  background: var(--accent);
+  color: white;
 }

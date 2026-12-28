@@ -9,6 +9,23 @@ export interface Availability {
   startTimes: string[];
 }
 
+/** What the customer sends to book a table. */
+export interface NewReservation {
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string | null;
+  partySize: number;
+  date: string;
+  startTime: string;
+}
+
+export interface Reservation extends NewReservation {
+  id: number;
+  endTime: string;
+  status: 'CONFIRMED' | 'CANCELLED';
+  tableNumber: number;
+}
+
 /** The only place that knows the URLs of the backend. */
 @Injectable({ providedIn: 'root' })
 export class BookingApi {
@@ -16,5 +33,13 @@ export class BookingApi {
 
   findAvailability(date: string, partySize: number): Observable<Availability> {
     return this.http.get<Availability>('/api/availability', { params: { date, partySize } });
+  }
+
+  createReservation(reservation: NewReservation): Observable<Reservation> {
+    return this.http.post<Reservation>('/api/reservations', reservation);
+  }
+
+  findReservation(id: string): Observable<Reservation> {
+    return this.http.get<Reservation>(`/api/reservations/${id}`);
   }
 }
