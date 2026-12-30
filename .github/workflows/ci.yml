@@ -35,3 +35,12 @@ jobs:
       - run: npm ci
       - run: npm test -- --watch=false
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # The same command as in the README, then one request through nginx, the API and the database
+      - run: docker compose up --build --detach --wait
+      - run: curl --fail --retry 5 --retry-all-errors http://localhost:4200/api/admin/tables
