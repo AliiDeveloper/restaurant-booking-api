@@ -2,8 +2,10 @@ import { SlicePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Subscription, forkJoin } from 'rxjs';
 import { BookingApi, DiningTable, Reservation } from '../booking-api';
+import { StaffSession } from '../login/staff-session';
 import { TableShape } from '../table-shape/table-shape';
 import { nowInRestaurant, todayInRestaurant } from '../today';
 import { tableStates } from './table-state';
@@ -19,6 +21,8 @@ const ONE_MINUTE = 60_000;
 })
 export class Staff implements OnInit, OnDestroy {
   private readonly api = inject(BookingApi);
+  private readonly session = inject(StaffSession);
+  private readonly router = inject(Router);
   private request?: Subscription;
   private timer?: ReturnType<typeof setInterval>;
 
@@ -54,6 +58,11 @@ export class Staff implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     clearInterval(this.timer);
     this.request?.unsubscribe();
+  }
+
+  protected logOut(): void {
+    this.session.authorization.set(null);
+    this.router.navigate(['/login']);
   }
 
   /** Shows another day, starting from an empty page. */

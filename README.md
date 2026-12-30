@@ -14,7 +14,7 @@ docker compose up --build
 
 The first build downloads everything it needs and can take a few minutes. Then open:
 
-- Web client: http://localhost:4200 (staff view: http://localhost:4200/staff)
+- Web client: http://localhost:4200 (staff view: http://localhost:4200/staff, log in with `staff` / `staff`)
 - Swagger UI: http://localhost:8080/swagger-ui.html
 
 It starts with sample tables and opening hours. The restaurant is closed on Mondays.

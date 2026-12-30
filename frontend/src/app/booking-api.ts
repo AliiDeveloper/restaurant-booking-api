@@ -54,6 +54,11 @@ export class BookingApi {
     return this.http.patch<Reservation>(`/api/reservations/${id}/cancel`, null);
   }
 
+  /** For staff: answers 401 if the credentials are wrong. */
+  checkLogin(authorization: string): Observable<unknown> {
+    return this.http.get('/api/admin/tables', { headers: { Authorization: authorization } });
+  }
+
   /** For staff: every table, ordered by number. */
   findTables(): Observable<DiningTable[]> {
     return this.http.get<DiningTable[]>('/api/admin/tables');
