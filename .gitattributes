@@ -1,0 +1,2 @@
+# The Maven wrapper runs inside a Linux container, even when built on Windows
+/mvnw text eol=lf

@@ -1,4 +1,6 @@
-# Local development database. The default credentials are not meant for production.
+# The whole application: docker compose up --build
+# Only the database, for development: docker compose up -d --wait db
+# The default credentials are not meant for production. Ports are only reachable from this machine.
 services:
   db:
     image: postgres:17-alpine
@@ -7,8 +9,7 @@ services:
       POSTGRES_USER: ${DB_USER:-booking}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-booking}
     ports:
-      # Only reachable from this machine
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
@@ -16,6 +17,33 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  api:
+    build: .
+    environment:
+      # Inside the Compose network the database host is "db", not localhost
+      DB_URL: jdbc:postgresql://db:5432/booking
+      DB_USER: ${DB_USER:-booking}
+      DB_PASSWORD: ${DB_PASSWORD:-booking}
+      SPRING_PROFILES_ACTIVE: demo
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8080/v3/api-docs"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-4200}:80"
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   db-data:

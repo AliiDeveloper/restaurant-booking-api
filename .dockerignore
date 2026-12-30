@@ -1,0 +1,6 @@
+# The API image only needs the Maven files and src/
+*
+!.mvn
+!mvnw
+!pom.xml
+!src
