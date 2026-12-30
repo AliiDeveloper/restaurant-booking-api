@@ -2,27 +2,44 @@
 
 Table booking API for a single restaurant, built with Java 21, Spring Boot 4 and PostgreSQL.
 
-> Work in progress: the API and the web client work. Running everything with one command comes next.
+A customer searches for a free time, books and gets a confirmation. The API picks the table. Staff see the reservations of each day.
 
-## Run it locally
+## Run it
 
-Requirements: Java 21 and Docker.
+Requirement: Docker.
 
 ```bash
-docker compose up -d --wait   # PostgreSQL on localhost:5432
+docker compose up --build
+```
+
+The first build downloads everything it needs and can take a few minutes. Then open:
+
+- Web client: http://localhost:4200 (staff view: http://localhost:4200/staff)
+- Swagger UI: http://localhost:8080/swagger-ui.html
+
+It starts with sample tables and opening hours. The restaurant is closed on Mondays.
+
+`docker compose down` stops it and keeps the data. Add `-v` to delete the data too.
+
+If a port is taken, choose another one with `WEB_PORT`, `API_PORT` or `DB_PORT`, for example `DB_PORT=5433 docker compose up --build`.
+
+## Develop
+
+Requirements: Docker, Java 21 and Node 24.15 or later. Stop the full stack first, because it uses the same ports.
+
+```bash
+docker compose up -d --wait db   # only PostgreSQL, on localhost:5432
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=demo   # API on http://localhost:8080
 ```
 
-The `demo` profile adds sample tables and opening hours to an empty database. Leave it out to start with no data.
+The `demo` profile adds the sample data to an empty database. Leave it out to start with no data.
 
-Swagger UI: http://localhost:8080/swagger-ui.html
-
-Then start the web client in another terminal. It needs Node 24.15 or later.
+In another terminal:
 
 ```bash
 cd frontend
 npm ci
-npm start   # http://localhost:4200, staff view on /staff
+npm start   # http://localhost:4200, reloads on every change
 ```
 
 ## Endpoints
@@ -55,4 +72,4 @@ npm test -- --watch=false
 
 ## Configuration
 
-`DB_URL`, `DB_USER` and `DB_PASSWORD` override the local development defaults.
+`DB_URL`, `DB_USER` and `DB_PASSWORD` override the local development defaults of the API. Docker Compose reads `DB_USER` and `DB_PASSWORD` too.
