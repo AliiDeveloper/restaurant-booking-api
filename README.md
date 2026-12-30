@@ -2,7 +2,7 @@
 
 Table booking API for a single restaurant, built with Java 21, Spring Boot 4 and PostgreSQL.
 
-A customer searches for a free time, books and gets a confirmation. The API picks the table. Staff see the reservations of each day.
+A customer searches for a free time, books and gets a confirmation. The API picks the table. Staff see which tables are free right now and the reservations of each day, and can cancel them.
 
 ## Run it
 

@@ -3,7 +3,6 @@ label {
 }
 
 .scroll {
-  margin-top: 1.5rem;
   overflow-x: auto;
 }
 
@@ -27,4 +26,62 @@ td {
 
 .cancelled td:first-child {
   text-decoration: line-through;
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tables li {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 0.375rem solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent-soft);
+  overflow-wrap: anywhere;
+}
+
+.tables .state {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tables .occupied {
+  border-left-color: var(--error);
+  background: #fdf0ee;
+}
+
+.tables .occupied .state {
+  color: var(--error);
+}
+
+.tables .inactive:not(.occupied) {
+  border-left-color: var(--border);
+  background: none;
+  color: #66736c;
+}
+
+.tables .inactive:not(.occupied) .state {
+  color: inherit;
+}
+
+.cancel {
+  display: block;
+  margin-top: 0.25rem;
+  border-color: var(--error);
+  background: none;
+  color: var(--error);
 }

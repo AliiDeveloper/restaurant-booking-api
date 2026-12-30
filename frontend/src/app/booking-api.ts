@@ -26,6 +26,13 @@ export interface Reservation extends NewReservation {
   tableNumber: number;
 }
 
+export interface DiningTable {
+  id: number;
+  number: number;
+  capacity: number;
+  active: boolean;
+}
+
 /** The only place that knows the URLs of the backend. */
 @Injectable({ providedIn: 'root' })
 export class BookingApi {
@@ -41,6 +48,15 @@ export class BookingApi {
 
   findReservation(id: string): Observable<Reservation> {
     return this.http.get<Reservation>(`/api/reservations/${id}`);
+  }
+
+  cancelReservation(id: number): Observable<Reservation> {
+    return this.http.patch<Reservation>(`/api/reservations/${id}/cancel`, null);
+  }
+
+  /** For staff: every table, ordered by number. */
+  findTables(): Observable<DiningTable[]> {
+    return this.http.get<DiningTable[]>('/api/admin/tables');
   }
 
   /** For staff: all reservations of a day, cancelled ones included. */

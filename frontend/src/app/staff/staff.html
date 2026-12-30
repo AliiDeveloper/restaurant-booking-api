@@ -1,4 +1,4 @@
-<h1>Reservations of the day</h1>
+<h1>Staff</h1>
 
 <label>
   Date
@@ -10,7 +10,33 @@
     <p class="error">We could not load the reservations. Please try again.</p>
   }
 
+  @if (states(); as tables) {
+    <h2>Tables now</h2>
+    <ul class="tables">
+      @for (state of tables; track state.table.id) {
+        <li [class.occupied]="state.current" [class.inactive]="!state.table.active">
+          <strong>Table {{ state.table.number }}</strong>
+          <small>{{ state.table.capacity }} people</small>
+          @if (state.current; as current) {
+            <span class="state">Occupied</span>
+            <small>{{ current.customerName }}, until {{ current.endTime | slice: 0 : 5 }}</small>
+          } @else {
+            <span class="state">{{ state.table.active ? 'Free' : 'Not in use' }}</span>
+          }
+          @if (state.next; as next) {
+            <small>Next: {{ next.startTime | slice: 0 : 5 }}, {{ next.customerName }}</small>
+          }
+        </li>
+      }
+    </ul>
+  }
+
+  @if (cancelError()) {
+    <p class="error" role="alert">{{ cancelError() }}</p>
+  }
+
   @if (reservations(); as list) {
+    <h2>Reservations</h2>
     @if (list.length === 0) {
       <p>No reservations on this day.</p>
     } @else {
@@ -39,7 +65,20 @@
                   {{ reservation.customerName }}<br />
                   <small>{{ reservation.customerPhone || reservation.customerEmail }}</small>
                 </td>
-                <td>{{ reservation.status === 'CONFIRMED' ? 'Confirmed' : 'Cancelled' }}</td>
+                <td>
+                  {{ reservation.status === 'CONFIRMED' ? 'Confirmed' : 'Cancelled' }}
+                  @if (reservation.status === 'CONFIRMED' && !hasStarted(reservation)) {
+                    <button
+                      type="button"
+                      class="cancel"
+                      [disabled]="cancelling() !== null"
+                      [attr.aria-label]="'Cancel the reservation of ' + reservation.customerName"
+                      (click)="cancel(reservation)"
+                    >
+                      Cancel
+                    </button>
+                  }
+                </td>
               </tr>
             }
           </tbody>
