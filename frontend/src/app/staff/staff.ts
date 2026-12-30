@@ -4,6 +4,7 @@ import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular
 import { FormsModule } from '@angular/forms';
 import { Subscription, forkJoin } from 'rxjs';
 import { BookingApi, DiningTable, Reservation } from '../booking-api';
+import { TableShape } from '../table-shape/table-shape';
 import { nowInRestaurant, todayInRestaurant } from '../today';
 import { tableStates } from './table-state';
 
@@ -12,7 +13,7 @@ const ONE_MINUTE = 60_000;
 /** The day view for staff: the tables right now and every reservation of one day. */
 @Component({
   selector: 'app-staff',
-  imports: [FormsModule, SlicePipe],
+  imports: [FormsModule, SlicePipe, TableShape],
   templateUrl: './staff.html',
   styleUrl: './staff.css',
 })

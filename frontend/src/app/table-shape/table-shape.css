@@ -1,0 +1,31 @@
+/* The page chooses the colours with "color" and the size with "--table-height". */
+:host {
+  display: block;
+  color: var(--accent);
+}
+
+svg {
+  display: block;
+  height: var(--table-height, 5rem);
+  max-width: 100%;
+}
+
+.top {
+  fill: currentColor;
+}
+
+.chair {
+  fill: currentColor;
+  opacity: 0.3;
+}
+
+.chair.taken {
+  opacity: 1;
+}
+
+text {
+  fill: white;
+  font-size: 17px;
+  font-weight: 700;
+  text-anchor: middle;
+}

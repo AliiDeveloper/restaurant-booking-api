@@ -2,11 +2,12 @@ import { DatePipe, SlicePipe } from '@angular/common';
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BookingApi, Reservation } from '../booking-api';
+import { TableShape } from '../table-shape/table-shape';
 
 /** Shows a reservation. It asks the backend for it, so the page can be reloaded. */
 @Component({
   selector: 'app-confirmation',
-  imports: [DatePipe, RouterLink, SlicePipe],
+  imports: [DatePipe, RouterLink, SlicePipe, TableShape],
   templateUrl: './confirmation.html',
   styleUrl: './confirmation.css',
 })

@@ -15,16 +15,23 @@
     <ul class="tables">
       @for (state of tables; track state.table.id) {
         <li [class.occupied]="state.current" [class.inactive]="!state.table.active">
+          <app-table-shape
+            [seats]="state.table.capacity"
+            [taken]="state.current?.partySize ?? 0"
+            [number]="state.table.number"
+          />
           <strong>Table {{ state.table.number }}</strong>
-          <small>{{ state.table.capacity }} people</small>
           @if (state.current; as current) {
-            <span class="state">Occupied</span>
-            <small>{{ current.customerName }}, until {{ current.endTime | slice: 0 : 5 }}</small>
+            <span class="state">Occupied until {{ current.endTime | slice: 0 : 5 }}</span>
+            <span>{{ current.customerName }}, party of {{ current.partySize }}</span>
           } @else {
             <span class="state">{{ state.table.active ? 'Free' : 'Not in use' }}</span>
+            <span>Seats {{ state.table.capacity }}</span>
           }
           @if (state.next; as next) {
-            <small>Next: {{ next.startTime | slice: 0 : 5 }}, {{ next.customerName }}</small>
+            <span class="next"
+              >Next: {{ next.startTime | slice: 0 : 5 }}, {{ next.customerName }}</span
+            >
           }
         </li>
       }
@@ -66,7 +73,9 @@
                   <small>{{ reservation.customerPhone || reservation.customerEmail }}</small>
                 </td>
                 <td>
-                  {{ reservation.status === 'CONFIRMED' ? 'Confirmed' : 'Cancelled' }}
+                  <span class="status">{{
+                    reservation.status === 'CONFIRMED' ? 'Confirmed' : 'Cancelled'
+                  }}</span>
                   @if (reservation.status === 'CONFIRMED' && !hasStarted(reservation)) {
                     <button
                       type="button"

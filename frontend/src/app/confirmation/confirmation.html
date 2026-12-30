@@ -2,6 +2,12 @@
   <h1>
     {{ booked.status === 'CONFIRMED' ? 'Your table is booked' : 'This reservation is cancelled' }}
   </h1>
+  <app-table-shape
+    [class.cancelled]="booked.status === 'CANCELLED'"
+    [seats]="booked.partySize"
+    [taken]="booked.status === 'CONFIRMED' ? booked.partySize : 0"
+    [number]="booked.tableNumber"
+  />
   <dl>
     <dt>Name</dt>
     <dd>{{ booked.customerName }}</dd>

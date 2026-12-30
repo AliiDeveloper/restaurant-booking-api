@@ -1,5 +1,7 @@
 <h1>Book a table</h1>
 
+<app-table-shape [seats]="chairs()" [taken]="chairs()" />
+
 <form #form="ngForm" (ngSubmit)="search()">
   <label>
     Date
@@ -23,20 +25,21 @@
 
   @if (availability(); as result) {
     <h2>{{ result.date | date: 'fullDate' }}</h2>
-    <ul>
-      @for (time of result.startTimes; track time) {
-        <li>
-          <a
-            routerLink="/book"
-            [queryParams]="{ date: result.date, partySize: result.partySize, startTime: time }"
-            >{{ time | slice: 0 : 5 }}</a
-          >
-        </li>
-      } @empty {
-        <li class="none">
-          No free tables for {{ result.partySize }} on this day. Try another date.
-        </li>
-      }
-    </ul>
+    @for (meal of meals(); track meal.name) {
+      <h3>{{ meal.name }}</h3>
+      <ul>
+        @for (time of meal.times; track time) {
+          <li>
+            <a
+              routerLink="/book"
+              [queryParams]="{ date: result.date, partySize: result.partySize, startTime: time }"
+              >{{ time | slice: 0 : 5 }}</a
+            >
+          </li>
+        }
+      </ul>
+    } @empty {
+      <p>No free tables for {{ result.partySize }} on this day. Try another date.</p>
+    }
   }
 </div>

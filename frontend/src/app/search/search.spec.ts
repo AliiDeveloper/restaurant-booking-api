@@ -50,6 +50,31 @@ describe('Search', () => {
     );
   });
 
+  it('names only the meals that have free times', async () => {
+    search('2027-01-15', '3').flush({
+      date: '2027-01-15',
+      partySize: 3,
+      startTimes: ['18:00:00', '20:30:00'],
+    });
+    await fixture.whenStable();
+
+    const meals = Array.from(page.querySelectorAll('h3'), (title) => title.textContent);
+    expect(meals).toEqual(['Dinner']);
+  });
+
+  it('draws a chair for each person, whatever is typed', async () => {
+    for (const [typed, chairs] of [
+      ['5', 5],
+      ['', 1],
+      ['-3', 1],
+      ['999', 12],
+    ] as const) {
+      type('partySize', typed);
+      await fixture.whenStable();
+      expect(page.querySelectorAll('.chair').length).toBe(chairs);
+    }
+  });
+
   it('says when there are no free tables', async () => {
     search('2027-01-11', '3').flush({ date: '2027-01-11', partySize: 3, startTimes: [] });
     await fixture.whenStable();

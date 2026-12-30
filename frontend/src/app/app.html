@@ -1,6 +1,15 @@
 <header>
   <a class="name" routerLink="/">Restaurant Booking</a>
-  <a routerLink="/staff">Staff</a>
+  <nav>
+    <a
+      routerLink="/"
+      routerLinkActive="current"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      >Book</a
+    >
+    <a routerLink="/staff" routerLinkActive="current" ariaCurrentWhenActive="page">Staff</a>
+  </nav>
 </header>
 <main>
   <router-outlet />

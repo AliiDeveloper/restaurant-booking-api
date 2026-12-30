@@ -1,0 +1,17 @@
+<svg [attr.viewBox]="'0 0 ' + width() + ' 62'" aria-hidden="true">
+  @for (chair of chairs(); track $index) {
+    <svg:rect
+      class="chair"
+      [class.taken]="chair.taken"
+      [attr.x]="chair.x"
+      [attr.y]="chair.y"
+      width="18"
+      height="8"
+      rx="3"
+    />
+  }
+  <rect class="top" x="0" y="11" [attr.width]="width()" height="40" rx="5" />
+  @if (number(); as label) {
+    <svg:text [attr.x]="width() / 2" y="37">{{ label }}</svg:text>
+  }
+</svg>
