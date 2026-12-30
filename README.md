@@ -55,7 +55,7 @@ npm start   # http://localhost:4200, reloads on every change
 | PUT | `/api/admin/tables/{id}` | Change or deactivate a table |
 | GET, PUT | `/api/admin/opening-hours` | Read or replace the opening hours of the week |
 
-There is no authentication yet, not even for the admin endpoints.
+The `/api/admin` endpoints need the staff account (HTTP Basic): `staff` / `staff` by default. In Swagger UI, log in with the Authorize button.
 
 ## Run the tests
 
@@ -73,3 +73,5 @@ npm test -- --watch=false
 ## Configuration
 
 `DB_URL`, `DB_USER` and `DB_PASSWORD` override the local development defaults of the API. Docker Compose reads `DB_USER` and `DB_PASSWORD` too.
+
+`STAFF_USER` and `STAFF_PASSWORD` set the staff account, with and without Docker Compose. Change the password before anyone else can reach the application.

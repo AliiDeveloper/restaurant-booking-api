@@ -1,5 +1,7 @@
 package com.restaurantbooking.table;
 
+import com.restaurantbooking.SecurityConfiguration;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@SecurityRequirement(name = SecurityConfiguration.STAFF_LOGIN)
 @RequestMapping("/api/admin/tables")
 public class AdminTableController {
 

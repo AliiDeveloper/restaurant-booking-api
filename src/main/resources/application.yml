@@ -12,6 +12,11 @@ spring:
       ddl-auto: validate
     # Do not keep a database session open while the HTTP response is written.
     open-in-view: false
+  security:
+    # The only account, shared by the staff. The default is for local development only.
+    user:
+      name: ${STAFF_USER:staff}
+      password: ${STAFF_PASSWORD:staff}
 
 restaurant:
   # "Now" is the time in the restaurant, whatever the time zone of the server.

@@ -1,5 +1,7 @@
 package com.restaurantbooking.openinghours;
 
+import com.restaurantbooking.SecurityConfiguration;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -8,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@SecurityRequirement(name = SecurityConfiguration.STAFF_LOGIN)
 @RequestMapping("/api/admin/opening-hours")
 public class AdminOpeningHoursController {
 

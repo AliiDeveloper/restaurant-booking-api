@@ -1,5 +1,7 @@
 package com.restaurantbooking.reservation;
 
+import com.restaurantbooking.SecurityConfiguration;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** The day view for staff. */
 @RestController
+@SecurityRequirement(name = SecurityConfiguration.STAFF_LOGIN)
 @RequestMapping("/api/admin/reservations")
 public class AdminReservationController {
 
