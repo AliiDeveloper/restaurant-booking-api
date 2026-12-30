@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -39,17 +40,17 @@ public class ReservationController {
     @PostMapping("/reservations")
     public ResponseEntity<ReservationResponse> create(@Valid @RequestBody CreateReservationRequest request) {
         Reservation reservation = service.create(request);
-        return ResponseEntity.created(URI.create("/api/reservations/" + reservation.getId()))
+        return ResponseEntity.created(URI.create("/api/reservations/" + reservation.getCode()))
                 .body(ReservationResponse.from(reservation));
     }
 
-    @GetMapping("/reservations/{id}")
-    public ReservationResponse findById(@PathVariable Long id) {
-        return ReservationResponse.from(service.findById(id));
+    @GetMapping("/reservations/{code}")
+    public ReservationResponse findByCode(@PathVariable UUID code) {
+        return ReservationResponse.from(service.findByCode(code));
     }
 
-    @PatchMapping("/reservations/{id}/cancel")
-    public ReservationResponse cancel(@PathVariable Long id) {
-        return ReservationResponse.from(service.cancel(id));
+    @PatchMapping("/reservations/{code}/cancel")
+    public ReservationResponse cancel(@PathVariable UUID code) {
+        return ReservationResponse.from(service.cancel(code));
     }
 }

@@ -48,14 +48,16 @@ npm start   # http://localhost:4200, reloads on every change
 |---|---|---|
 | GET | `/api/availability?date=&partySize=` | Free start times |
 | POST | `/api/reservations` | Book a table (assigned automatically) |
-| GET | `/api/reservations/{id}` | Read a reservation |
-| PATCH | `/api/reservations/{id}/cancel` | Cancel, until 2 hours before the start |
+| GET | `/api/reservations/{code}` | Read a reservation |
+| PATCH | `/api/reservations/{code}/cancel` | Cancel, until 2 hours before the start |
 | GET | `/api/admin/reservations?date=` | Reservations of a day |
 | GET, POST | `/api/admin/tables` | List and add tables |
 | PUT | `/api/admin/tables/{id}` | Change or deactivate a table |
 | GET, PUT | `/api/admin/opening-hours` | Read or replace the opening hours of the week |
 
 The `/api/admin` endpoints need the staff account (HTTP Basic): `staff` / `staff` by default. In Swagger UI, log in with the Authorize button.
+
+Each reservation has a random `code` (UUID). Customers need no account, so the address of a reservation must be impossible to guess.
 
 ## Run the tests
 

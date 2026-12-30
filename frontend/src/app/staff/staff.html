@@ -62,7 +62,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (reservation of list; track reservation.id) {
+            @for (reservation of list; track reservation.code) {
               <tr [class.cancelled]="reservation.status === 'CANCELLED'">
                 <td>
                   {{ reservation.startTime | slice: 0 : 5 }}–{{

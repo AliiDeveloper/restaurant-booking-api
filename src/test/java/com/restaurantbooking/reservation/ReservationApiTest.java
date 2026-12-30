@@ -36,6 +36,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Import({TestcontainersConfiguration.class, FixedClockConfiguration.class})
 class ReservationApiTest {
 
+    private static final String UNKNOWN_CODE = "00000000-0000-0000-0000-000000000000";
+
     @Autowired
     private MockMvc mvc;
 
@@ -97,9 +99,20 @@ class ReservationApiTest {
 
     @Test
     void returnsNotFoundForAnUnknownReservation() throws Exception {
-        mvc.perform(get("/api/reservations/999999"))
+        mvc.perform(get("/api/reservations/" + UNKNOWN_CODE))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.detail").value("Reservation 999999 does not exist"));
+                .andExpect(jsonPath("$.detail").value("Reservation " + UNKNOWN_CODE + " does not exist"));
+    }
+
+    /** With ids, anybody could read the reservations of others by trying 1, 2, 3... */
+    @Test
+    void identifiesReservationsOnlyByTheirCode() throws Exception {
+        book("Ana", "ana@example.com", 3, "12:30")
+                .andExpect(jsonPath("$.code").isNotEmpty())
+                .andExpect(jsonPath("$.id").doesNotExist());
+
+        mvc.perform(get("/api/reservations/1")).andExpect(status().isBadRequest());
+        mvc.perform(patch("/api/reservations/1/cancel")).andExpect(status().isBadRequest());
     }
 
     @Test
@@ -131,7 +144,7 @@ class ReservationApiTest {
 
     @Test
     void cannotCancelAnUnknownReservation() throws Exception {
-        mvc.perform(patch("/api/reservations/999999/cancel")).andExpect(status().isNotFound());
+        mvc.perform(patch("/api/reservations/" + UNKNOWN_CODE + "/cancel")).andExpect(status().isNotFound());
     }
 
     @Test

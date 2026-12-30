@@ -12,7 +12,7 @@ const tables: DiningTable[] = [
 ];
 
 const ana: Reservation = {
-  id: 1,
+  code: 'code-1',
   customerName: 'Ana',
   customerEmail: 'ana@example.com',
   customerPhone: null,
@@ -65,7 +65,10 @@ describe('Staff', () => {
   }
 
   it('starts with the reservations of today', async () => {
-    await answer(today, [ana, { ...ana, id: 2, customerName: 'Luis', status: 'CANCELLED' }]);
+    await answer(today, [
+      ana,
+      { ...ana, code: 'code-2', customerName: 'Luis', status: 'CANCELLED' },
+    ]);
 
     const rows = page.querySelectorAll('tbody tr');
     expect(rows.length).toBe(2);
@@ -121,7 +124,7 @@ describe('Staff', () => {
     await answer(today, [ana]);
 
     page.querySelector<HTMLButtonElement>('.cancel')!.click();
-    const request = backend.expectOne('/api/reservations/1/cancel');
+    const request = backend.expectOne('/api/reservations/code-1/cancel');
     expect(request.request.method).toBe('PATCH');
     request.flush({ ...ana, status: 'CANCELLED' });
 
@@ -135,7 +138,7 @@ describe('Staff', () => {
     await answer(today, [ana]);
 
     page.querySelector<HTMLButtonElement>('.cancel')!.click();
-    backend.expectNone('/api/reservations/1/cancel');
+    backend.expectNone('/api/reservations/code-1/cancel');
   });
 
   it('shows why a reservation cannot be cancelled', async () => {
@@ -144,7 +147,7 @@ describe('Staff', () => {
 
     page.querySelector<HTMLButtonElement>('.cancel')!.click();
     backend
-      .expectOne('/api/reservations/1/cancel')
+      .expectOne('/api/reservations/code-1/cancel')
       .flush({ detail: 'Too late to cancel' }, { status: 409, statusText: 'Conflict' });
     await fixture.whenStable();
 

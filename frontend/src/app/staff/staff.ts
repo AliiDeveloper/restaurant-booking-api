@@ -32,8 +32,8 @@ export class Staff implements OnInit, OnDestroy {
   protected readonly reservations = signal<Reservation[] | null>(null);
   protected readonly failed = signal(false);
 
-  /** The id of the reservation being cancelled, if any. */
-  protected readonly cancelling = signal<number | null>(null);
+  /** The code of the reservation being cancelled, if any. */
+  protected readonly cancelling = signal<string | null>(null);
   protected readonly cancelError = signal('');
 
   private readonly shownDate = signal('');
@@ -77,10 +77,10 @@ export class Staff implements OnInit, OnDestroy {
     if (!confirm(`Cancel the reservation of ${reservation.customerName}?`)) {
       return;
     }
-    this.cancelling.set(reservation.id);
+    this.cancelling.set(reservation.code);
     this.cancelError.set('');
 
-    this.api.cancelReservation(reservation.id).subscribe({
+    this.api.cancelReservation(reservation.code).subscribe({
       next: () => {
         this.cancelling.set(null);
         this.refresh();

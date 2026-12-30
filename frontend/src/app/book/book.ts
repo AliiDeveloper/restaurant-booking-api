@@ -42,7 +42,7 @@ export class Book {
         startTime,
       })
       .subscribe({
-        next: (reservation) => this.router.navigate(['/reservations', reservation.id]),
+        next: (reservation) => this.router.navigate(['/reservations', reservation.code]),
         error: (error: HttpErrorResponse) => {
           this.errorMessage.set(messageFor(error));
           this.sending.set(false);

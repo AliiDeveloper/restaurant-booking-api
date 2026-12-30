@@ -4,7 +4,7 @@ import { tableStates } from './table-state';
 const table: DiningTable = { id: 1, number: 4, capacity: 4, active: true };
 
 const dinner: Reservation = {
-  id: 1,
+  code: 'code-1',
   customerName: 'Ana',
   customerEmail: 'ana@example.com',
   customerPhone: null,
@@ -38,7 +38,7 @@ describe('tableStates', () => {
   });
 
   it('picks the earliest of the next reservations', () => {
-    const lunch = { ...dinner, id: 2, startTime: '12:00:00', endTime: '13:30:00' };
+    const lunch = { ...dinner, code: 'code-2', startTime: '12:00:00', endTime: '13:30:00' };
     expect(stateAt('10:00:00', dinner, lunch).next).toBe(lunch);
   });
 

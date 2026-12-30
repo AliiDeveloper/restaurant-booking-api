@@ -20,7 +20,8 @@ export interface NewReservation {
 }
 
 export interface Reservation extends NewReservation {
-  id: number;
+  /** Random, so nobody can guess the address of a reservation. */
+  code: string;
   endTime: string;
   status: 'CONFIRMED' | 'CANCELLED';
   tableNumber: number;
@@ -46,12 +47,12 @@ export class BookingApi {
     return this.http.post<Reservation>('/api/reservations', reservation);
   }
 
-  findReservation(id: string): Observable<Reservation> {
-    return this.http.get<Reservation>(`/api/reservations/${id}`);
+  findReservation(code: string): Observable<Reservation> {
+    return this.http.get<Reservation>(`/api/reservations/${code}`);
   }
 
-  cancelReservation(id: number): Observable<Reservation> {
-    return this.http.patch<Reservation>(`/api/reservations/${id}/cancel`, null);
+  cancelReservation(code: string): Observable<Reservation> {
+    return this.http.patch<Reservation>(`/api/reservations/${code}/cancel`, null);
   }
 
   /** For staff: answers 401 if the credentials are wrong. */

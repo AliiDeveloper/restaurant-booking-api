@@ -3,6 +3,7 @@ package com.restaurantbooking.reservation;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -13,7 +14,6 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     List<Reservation> findByDateOrderByStartTime(LocalDate date);
 
     /** Also loads the table, because the response shows its number. */
-    @Override
     @EntityGraph(attributePaths = "diningTable")
-    Optional<Reservation> findById(Long id);
+    Optional<Reservation> findByCode(UUID code);
 }

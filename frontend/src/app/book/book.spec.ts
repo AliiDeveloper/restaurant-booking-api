@@ -50,12 +50,18 @@ describe('Book', () => {
     };
     expect(request.request.body).toEqual(sent);
 
-    const created = { ...sent, id: 7, endTime: '21:30:00', status: 'CONFIRMED', tableNumber: 4 };
+    const created = {
+      ...sent,
+      code: 'code-7',
+      endTime: '21:30:00',
+      status: 'CONFIRMED',
+      tableNumber: 4,
+    };
     request.flush(created);
     await harness.fixture.whenStable();
-    expect(TestBed.inject(Router).url).toBe('/reservations/7');
+    expect(TestBed.inject(Router).url).toBe('/reservations/code-7');
 
-    backend.expectOne('/api/reservations/7').flush(created);
+    backend.expectOne('/api/reservations/code-7').flush(created);
     await harness.fixture.whenStable();
     expect(page().textContent).toContain('Your table is booked');
     expect(page().textContent).toContain('20:00 to 21:30');
@@ -91,9 +97,9 @@ describe('Book', () => {
   });
 
   it('says when a reservation does not exist', async () => {
-    await harness.navigateByUrl('/reservations/999');
+    await harness.navigateByUrl('/reservations/unknown');
     backend
-      .expectOne('/api/reservations/999')
+      .expectOne('/api/reservations/unknown')
       .flush(null, { status: 404, statusText: 'Not Found' });
     await harness.fixture.whenStable();
 

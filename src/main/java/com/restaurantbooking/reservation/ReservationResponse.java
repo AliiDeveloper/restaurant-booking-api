@@ -2,10 +2,11 @@ package com.restaurantbooking.reservation;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.UUID;
 
 /** What the API shows about a reservation. */
 public record ReservationResponse(
-        Long id,
+        UUID code,
         String customerName,
         String customerEmail,
         String customerPhone,
@@ -18,7 +19,7 @@ public record ReservationResponse(
 
     static ReservationResponse from(Reservation reservation) {
         return new ReservationResponse(
-                reservation.getId(),
+                reservation.getCode(),
                 reservation.getCustomerName(),
                 reservation.getCustomerEmail(),
                 reservation.getCustomerPhone(),

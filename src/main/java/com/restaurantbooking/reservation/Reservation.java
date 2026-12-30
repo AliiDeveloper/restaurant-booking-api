@@ -15,6 +15,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
 /** A booking of one table. Date and start time are in the restaurant's local time. */
@@ -26,6 +27,10 @@ public class Reservation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    /** Random, so nobody can guess it. The API shows this and never the id. */
+    @Column(nullable = false, unique = true, updatable = false)
+    private UUID code;
 
     @Column(nullable = false, length = 100)
     private String customerName;
@@ -68,6 +73,7 @@ public class Reservation {
     /** Creates a confirmed reservation with the default duration. */
     public Reservation(String customerName, String customerEmail, String customerPhone,
                        int partySize, LocalDate date, LocalTime startTime, DiningTable diningTable) {
+        this.code = UUID.randomUUID();
         this.customerName = customerName;
         this.customerEmail = customerEmail;
         this.customerPhone = customerPhone;
@@ -81,6 +87,10 @@ public class Reservation {
 
     public Long getId() {
         return id;
+    }
+
+    public UUID getCode() {
+        return code;
     }
 
     public String getCustomerName() {

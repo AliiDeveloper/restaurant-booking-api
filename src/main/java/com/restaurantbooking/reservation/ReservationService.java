@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -73,8 +74,8 @@ public class ReservationService {
     }
 
     @Transactional(readOnly = true)
-    public Reservation findById(Long id) {
-        return reservationRepository.findById(id).orElseThrow(() -> new ReservationNotFoundException(id));
+    public Reservation findByCode(UUID code) {
+        return reservationRepository.findByCode(code).orElseThrow(() -> new ReservationNotFoundException(code));
     }
 
     /** All reservations of a day, cancelled ones included. */
@@ -85,8 +86,8 @@ public class ReservationService {
 
     /** Cancels a reservation, which frees its table. */
     @Transactional
-    public Reservation cancel(Long id) {
-        Reservation reservation = findById(id);
+    public Reservation cancel(UUID code) {
+        Reservation reservation = findByCode(code);
         if (!ReservationRules.canBeCancelled(reservation.startsAt(), LocalDateTime.now(clock))) {
             throw new BookingRuleException("Reservations can only be cancelled until 2 hours before the start");
         }
