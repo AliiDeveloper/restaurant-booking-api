@@ -66,6 +66,9 @@ public class ReservationService {
         if (!fitsInAnyPeriod(start)) {
             throw new BookingRuleException("The reservation does not fit in our opening hours");
         }
+        if (!isPossibleStart(start)) {
+            throw new BookingRuleException("Reservations start every 30 minutes from the opening time");
+        }
         DiningTable table = TableAssignment.findTable(tables, reservations, request.partySize(), start)
                 .orElseThrow(() -> new BookingRuleException("All suitable tables are taken at that time"));
 
@@ -101,6 +104,18 @@ public class ReservationService {
         for (OpeningHours period : openingHoursRepository.findByDayOfWeekOrderByOpensAt(date.getDayOfWeek())) {
             if (ReservationRules.fitsInOpenPeriod(start, end,
                     date.atTime(period.getOpensAt()), date.atTime(period.getClosesAt()))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The API only accepts the times that it offers. */
+    private boolean isPossibleStart(LocalDateTime start) {
+        LocalDate date = start.toLocalDate();
+        for (OpeningHours period : openingHoursRepository.findByDayOfWeekOrderByOpensAt(date.getDayOfWeek())) {
+            if (Availability.possibleStarts(date.atTime(period.getOpensAt()), date.atTime(period.getClosesAt()))
+                    .contains(start)) {
                 return true;
             }
         }

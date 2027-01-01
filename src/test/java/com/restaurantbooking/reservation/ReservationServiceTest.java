@@ -105,6 +105,14 @@ class ReservationServiceTest {
         assertRejected(request(3, FRIDAY, LocalTime.of(14, 0)), "The reservation does not fit in our opening hours");
     }
 
+    @Test
+    void rejectsATimeThatIsNotOffered() {
+        String message = "Reservations start every 30 minutes from the opening time";
+
+        assertRejected(request(3, FRIDAY, LocalTime.of(20, 7)), message);
+        assertRejected(request(3, FRIDAY, LocalTime.of(20, 0, 30)), message);
+    }
+
     private void assertRejected(CreateReservationRequest request, String message) {
         assertThatThrownBy(() -> service.create(request))
                 .isInstanceOf(BookingRuleException.class)
