@@ -129,7 +129,3 @@ Every push runs both test suites in GitHub Actions and starts the full stack wit
 - A limit on failed login attempts
 - Confirmation emails, and a cancel button for customers on the confirmation page
 - Walk-ins: seat guests who arrive without a reservation
-
-## How it was built
-
-I built this project to learn Spring Boot, with Claude Code as an assistant. It wrote most of the configuration and the Angular client, and helped with the Java code and the tests. My focus is the backend.
